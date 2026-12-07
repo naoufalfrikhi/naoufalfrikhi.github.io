@@ -849,13 +849,13 @@ document.querySelectorAll('[data-list]').forEach(function(el){
   document.getElementById('mq1').innerHTML=mq(M1,true);
   document.getElementById('mq2').innerHTML=mq(M2,false);
 
-  /* hero phones: cycle posters, click opens Drive */
+  /* hero phones: cycle posters, click plays the local video in the lightbox */
   var PH=[
-    {tag:'EXEC',list:['img/vid-07.jpg','img/vid-01.jpg','img/vid-09.jpg','img/vid-16.jpg'],drive:'https://drive.google.com/file/d/1K92wNAOafupdYKag67_YaOfwjErFFtXH/view'},
-    {tag:'SCHOOLARIS',list:['img/vid-schoolaris-anime.jpg','img/vid-skillsafrique.jpg','img/vid-schoolaris-cartes.jpg'],drive:'https://drive.google.com/file/d/1QJ1fiEdAOsoRBnYQwgQpsodTTM_O5Cuo/view'},
-    {tag:'C.C.L',list:['img/vid-08.jpg','img/vid-ia-1.jpg','img/vid-ia-3.jpg'],drive:'https://drive.google.com/file/d/1kQX37An7-CTxHLiZQh539kx-kDAXPL7j/view'}
+    {tag:'EXEC',title:'EXEC Education',vid:'vid/vid-07.mp4',list:['img/vid-07.jpg','img/vid-01.jpg','img/vid-09.jpg','img/vid-16.jpg']},
+    {tag:'SCHOOLARIS',title:'Schoolaris',vid:'vid/vid-schoolaris-anime.mp4',list:['img/vid-schoolaris-anime.jpg','img/vid-skillsafrique.jpg','img/vid-schoolaris-cartes.jpg']},
+    {tag:'C.C.L',title:'C.C.L',vid:'vid/vid-ia-1.mp4',list:['img/vid-08.jpg','img/vid-ia-1.jpg','img/vid-ia-3.jpg']}
   ];
-  document.getElementById('phones').innerHTML=PH.map(function(p){ return '<a class="ph" href="'+p.drive+'" target="_blank" rel="noopener"><img src="'+p.list[0]+'" alt=""><img class="layer bk" alt=""><span class="tc"><span class="rec"></span>'+esc(p.tag)+'</span></a>' }).join('');
+  document.getElementById('phones').innerHTML=PH.map(function(p){ return '<a class="ph" role="button" tabindex="0" data-cursor="play" data-video="'+p.vid+'" data-r="r916" data-title="'+esc(p.title)+'"><img src="'+p.list[0]+'" alt=""><img class="layer bk" alt=""><span class="tc"><span class="rec"></span>'+esc(p.tag)+'</span></a>' }).join('');
 })();
 </script>
 
@@ -947,7 +947,7 @@ document.querySelectorAll('[data-list]').forEach(function(el){
   function stopF(){ lbF.hidden=true; lbF.removeAttribute('src'); lbPlay.hidden=true; lbPlay.onclick=null; }
   function stopV(){ try{ lbV.pause(); }catch(e){} lbV.hidden=true; lbV.removeAttribute('src'); try{ lbV.load(); }catch(e){} }
   function single(c){
-    lbGrid.hidden=true; lbS.hidden=false; lbT.textContent=capOf(c); lbBack.hidden=!fromGrid;
+    lbGrid.hidden=true; lbS.hidden=false; lbT.textContent=c.dataset.title||capOf(c); lbBack.hidden=!fromGrid;
     if(c.dataset.video){
       stopF(); lbI.hidden=true; lbI.onclick=null; lbI.className=''; lbWm.style.display='none';
       lbV.className='lbv '+(c.dataset.r||'r916'); lbV.hidden=false; lbV.src=c.dataset.video;
@@ -993,6 +993,10 @@ document.querySelectorAll('[data-list]').forEach(function(el){
     });
   }
   bindCards(document.getElementById('track'),openCard);
+  document.querySelectorAll('#phones .ph').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); fromGrid=false; single(el); });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fromGrid=false; single(el); } });
+  });
   document.querySelectorAll('[data-gallery]').forEach(function(b){ b.addEventListener('click',function(){ openGrid(b.dataset.gallery) }) });
   lbBack.addEventListener('click',back); lbClose.addEventListener('click',closeLb);
   addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape'){ if(fromGrid&&!lbS.hidden){ fromGrid=false; back(); } else closeLb(); } });
