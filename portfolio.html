@@ -754,27 +754,27 @@ var DATA=(function(){
   function vd(list,r){ return list.map(function(p){ return {drive:p[1],img:'img/'+p[0]+'.jpg',dur:p[4]||'',cap:['',p[2],p[3]||p[2]],r:r} }) }
   function vl(list,r){ return list.map(function(p){ return {video:p[1],img:'img/'+p[0]+'.jpg',dur:p[4]||'',cap:['',p[2],p[3]||p[2]],r:r} }) }
   return {
-    motion:vd([
-      ['vid-01','12SeytkQV0GxxqYxMahEve6ILGl7fO2rb','Gestion de projets BTP','Construction project management','1:10'],
-      ['vid-08','1_JhfVTAX7D6aiWqNJYNth_XME2dE42dp','Executive DBA','Executive DBA','0:51'],
-      ['vid-07','1K92wNAOafupdYKag67_YaOfwjErFFtXH','Carrière','Career','0:34'],
-      ['vid-09','1uMC9i75nVeT1PC4k_uzevfUIFbzlRxRl','Quatre pôles','Four faculties','0:37'],
-      ['vid-16','1rtVeVqf_H4ZYk2kzKIO9qptkAc6L5621','Santé publique','Public health','1:08'],
-      ['vid-schoolaris-anime','1QJ1fiEdAOsoRBnYQwgQpsodTTM_O5Cuo','Schoolaris · animation','Schoolaris · animation','0:36'],
-      ['vid-skillsafrique','1Msn5CXj0_xarXZnvPuMrrd-jVC-mBlx2','SkillsAfrique','SkillsAfrique','0:30'],
-      ['vid-schoolaris-cartes','1d-seAVLxUCG45RjwYzg12CwOYYA82LBa','Schoolaris · motion','Schoolaris · motion','0:25']
+    motion:vl([
+      ['vid-01','vid/vid-01.mp4','Gestion de projets BTP','Construction project management','1:10'],
+      ['vid-08','vid/vid-08.mp4','Executive DBA','Executive DBA','0:51'],
+      ['vid-07','vid/vid-07.mp4','Carrière','Career','0:34'],
+      ['vid-09','vid/vid-09.mp4','Quatre pôles','Four faculties','0:37'],
+      ['vid-16','vid/vid-16.mp4','Santé publique','Public health','1:08'],
+      ['vid-schoolaris-anime','vid/vid-schoolaris-anime.mp4','Schoolaris · animation','Schoolaris · animation','0:36'],
+      ['vid-skillsafrique','vid/vid-skillsafrique.mp4','SkillsAfrique','SkillsAfrique','0:30'],
+      ['vid-schoolaris-cartes','vid/vid-schoolaris-cartes.mp4','Schoolaris · motion','Schoolaris · motion','0:25']
     ],'r916'),
-    montage:vd([
-      ['vid-ia-1','1kQX37An7-CTxHLiZQh539kx-kDAXPL7j','Formation gestion de projet','Project management course',''],
-      ['vid-ia-2','1AnLAZJZu9eRGkltnpoOVWDrOBme6TCz9','Promo formation C.C.L','C.C.L course promo',''],
-      ['vid-ia-3','1p9mIjNA4IvUeB4k2QXLaWiv6GXaLdcid','Témoignage 100 % IA','100% AI testimonial','']
+    montage:vl([
+      ['vid-ia-1','vid/vid-ia-1.mp4','Formation gestion de projet','Project management course',''],
+      ['vid-ia-2','vid/vid-ia-2.mp4','Promo formation C.C.L','C.C.L course promo',''],
+      ['vid-ia-3','vid/vid-ia-3.mp4','Témoignage 100 % IA','100% AI testimonial','']
     ],'r916'),
     emba:im([['emba-lscm','EMBA Logistique & Supply Chain','EMBA Logistics & Supply Chain'],['mast-03-big','Mastère · concept','Master · concept'],['emba-mpp','EMBA Management de projets','EMBA Project management'],['mast-01','Post de recrutement','Recruitment post'],['mast-02','Post de recrutement','Recruitment post'],['mast-11','Post de recrutement','Recruitment post'],['mast-04','Post de recrutement','Recruitment post'],['mast-05','Post de recrutement','Recruitment post'],['mast-06','Post de recrutement','Recruitment post'],['mast-07','Post de recrutement','Recruitment post'],['mast-08','Post de recrutement','Recruitment post'],['mast-09','Post de recrutement','Recruitment post'],['mast-10','Post de recrutement','Recruitment post']]),
     carrousels:im([['car-profil','Quelle formation selon votre profil ?','Which programme for your profile?'],['car-questions','Posez-vous ces 6 questions','Ask yourself these 6 questions'],['car-manager','Devenir manager · carrousel','Becoming a manager · carousel']]),
     edito:im([['cal-1','Conseil carrière','Career tip'],['post-moment','Promesse de marque','Brand promise'],['cal-19','Formation continue','Continuing education'],['post-competence','Compétences','Skills'],['cal-9','Évolution pro','Career growth'],['cal-43','Les quatre pôles','The four faculties'],['soutenance','Soutenance EMBA','EMBA defense']]),
     cclban:im([['ccl-ban1','Leadership','Leadership'],['ccl-ban2','Gestion de projets','Project management'],['ccl-ban3','Audit bancaire','Banking audit'],['ccl-ban4','Formation en ligne','Online programme']]),
     cclposts:im([['ccl7-1','Mastère','Master'],['ccl7-2','Conférence en ligne','Online conference'],['ccl8-1','Événement','Event'],['ccl8-2','Post','Post'],['ccl8-8','Témoignage','Testimonial'],['ccl-grad','Remise des diplômes','Graduation'],['ccl7-3','Post','Post'],['ccl7-4','Conférence','Conference'],['ccl7-5','Post','Post'],['ccl7-6','Post','Post'],['ccl7-7','Post','Post'],['ccl7-8','Post','Post'],['ccl8-3','Post','Post'],['ccl8-4','Post','Post'],['ccl8-5','Post','Post'],['ccl8-6','Post','Post'],['ccl8-7','Post','Post']]),
-    skillsafrique:[{img:'img/sa-logo.png',white:true,cap:['','Logo & monogramme','Logo & monogram']},{drive:'1wMSstRZQD2FV8z3m9L5-HP5p26hmQSGj',img:'img/sa3d-1.jpg',dur:'0:07',cap:['','Intro 3D animée','Animated 3D intro'],r:'r169'},{img:'img/sa3d-2.jpg',cap:['','Intro 3D · image','3D intro · still']},{img:'img/sa3d-3.jpg',cap:['','Intro 3D · image','3D intro · still']}],
+    skillsafrique:[{img:'img/sa-logo.png',white:true,cap:['','Logo & monogramme','Logo & monogram']},{video:'vid/sa3d-1.mp4',img:'img/sa3d-1.jpg',dur:'0:07',cap:['','Intro 3D animée','Animated 3D intro'],r:'r169'},{img:'img/sa3d-2.jpg',cap:['','Intro 3D · image','3D intro · still']},{img:'img/sa3d-3.jpg',cap:['','Intro 3D · image','3D intro · still']}],
     parfum:im([['parfum','Le Parfum · identité complète','Le Parfum · full identity']]),
     mimo:im([['mimo','by MIMO · identité & packaging','by MIMO · identity & packaging'],['mimo-insta','Instagram @bymimo.ma','Instagram @bymimo.ma']]),
     schoolaris:vl([
