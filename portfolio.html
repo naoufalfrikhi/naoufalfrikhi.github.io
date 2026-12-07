@@ -355,6 +355,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--gut);display:flex;jus
 .lb-single video{border:0;border-radius:8px;background:#000;max-width:100%}
 .lb-single video.r916{aspect-ratio:9/16;height:min(80vh,calc(100vh - 2*var(--gut) - 60px));width:auto;max-width:100%}
 .lb-single video.r169{aspect-ratio:16/9;width:min(100%,1100px);height:auto}
+/* mask Google Drive's pop-out / open-in-Drive button (top-right of the preview iframe) */
+.lb-wrap .lb-dz{display:none;position:absolute;top:0;right:0;width:64px;height:58px;z-index:5;pointer-events:auto;border-radius:0 8px 0 16px;background:rgba(10,10,13,.4);backdrop-filter:blur(18px) saturate(.5);-webkit-backdrop-filter:blur(18px) saturate(.5)}
+.lb-wrap:has(iframe.lbf:not([hidden])) .lb-dz{display:block}
 .lb-grid{display:grid;gap:14px;padding-bottom:20px;align-items:start}
 .lb-grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lb-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -731,7 +734,7 @@ body,.nav,.tline,.work,.mq{transition:background-color .45s ease,color .45s ease
     <div class="acts"><button type="button" class="lb-btn lb-back" hidden><span class="fr">← Retour</span><span class="en">← Back</span></button><button type="button" class="lb-btn lb-close"><span class="fr">Fermer</span><span class="en">Close</span></button></div>
   </div>
   <div class="lb-body">
-    <div class="lb-single" hidden><div class="lb-wrap"><iframe class="lbf" hidden allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><video class="lbv" hidden controls playsinline preload="metadata"></video><img alt="" hidden draggable="false"><i class="wm"></i></div></div>
+    <div class="lb-single" hidden><div class="lb-wrap"><iframe class="lbf" hidden allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><video class="lbv" hidden controls playsinline preload="metadata"></video><img alt="" hidden draggable="false"><i class="wm"></i><i class="lb-dz" aria-hidden="true"></i></div></div>
     <div class="lb-grid" hidden></div>
   </div>
 </div>
