@@ -678,7 +678,7 @@ body,.nav,.tline,.work,.mq{transition:background-color .45s ease,color .45s ease
       <span class="idx">Sc. 05<b><span class="fr">Outils &amp; approche</span><span class="en">Tools &amp; approach</span></b></span>
       <h2 class="st"><span class="fr" data-split>La <em>boîte</em> à outils</span><span class="en" data-split>The <em>toolbox</em></span></h2>
     </div>
-    <div class="logos" id="logos" data-rv-group></div>
+    <div class="logos" id="logos" data-rv></div>
     <div class="eg" style="margin-top:clamp(56px,7vw,100px)">
       <div class="dip" data-rv>
         <p class="bigd"><span class="fr">De l'idée<br><em>aux fichiers</em></span><span class="en">From idea<br><em>to files</em></span></p>
@@ -1072,8 +1072,8 @@ document.querySelectorAll('[data-list]').forEach(function(el){
   }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(rebuildSplits); else rebuildSplits();
 
-  gsap.utils.toArray('[data-rv]').forEach(function(el){ gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:ease,scrollTrigger:{trigger:el,start:'top 90%',once:true}}); });
-  gsap.utils.toArray('[data-rv-group]').forEach(function(g){ gsap.from(g.children,{y:28,autoAlpha:0,duration:.8,stagger:.06,ease:ease,scrollTrigger:{trigger:g,start:'top 85%',once:true}}); });
+  gsap.utils.toArray('[data-rv]').forEach(function(el){ gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:ease,clearProps:'transform',scrollTrigger:{trigger:el,start:'top 90%',once:true}}); });
+  gsap.utils.toArray('[data-rv-group]').forEach(function(g){ gsap.from(g.children,{y:28,autoAlpha:0,duration:.8,stagger:.06,ease:ease,clearProps:'transform',scrollTrigger:{trigger:g,start:'top 85%',once:true}}); });
   gsap.utils.toArray('[data-count]').forEach(function(el){ var n=+el.dataset.count, o={v:0}; gsap.to(o,{v:n,duration:1.4,ease:'power2.out',snap:{v:1},onUpdate:function(){ el.textContent=o.v },scrollTrigger:{trigger:el,start:'top 90%',once:true}}); });
   gsap.to('#tlprog',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tlx',start:'top 70%',end:'bottom 75%',scrub:.4}});
   gsap.from('.fin',{xPercent:20,ease:'none',scrollTrigger:{trigger:'.ct',start:'top bottom',end:'bottom bottom',scrub:true}});
