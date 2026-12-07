@@ -358,6 +358,13 @@ footer{border-top:1px solid var(--line);padding:22px var(--gut);display:flex;jus
 /* mask Google Drive's pop-out / open-in-Drive button (top-right of the preview iframe) */
 .lb-wrap .lb-dz{display:none;position:absolute;top:0;right:0;width:64px;height:58px;z-index:5;pointer-events:auto;border-radius:0 8px 0 16px;background:rgba(10,10,13,.4);backdrop-filter:blur(18px) saturate(.5);-webkit-backdrop-filter:blur(18px) saturate(.5)}
 .lb-wrap:has(iframe.lbf:not([hidden])) .lb-dz{display:block}
+/* Drive video poster facade: show our own composed poster filling the frame, play loads the Drive player */
+.lb-single img.r916{aspect-ratio:9/16;height:min(80vh,calc(100vh - 2*var(--gut) - 60px));width:auto;max-width:100%;object-fit:cover;border-radius:8px}
+.lb-single img.r169{aspect-ratio:16/9;width:min(100%,1100px);height:auto;max-height:none;object-fit:cover;border-radius:8px}
+.lb-single img.r916,.lb-single img.r169{cursor:pointer}
+.lb-wrap .lb-play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:rgba(10,10,13,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:6;transition:background .2s,transform .2s}
+.lb-wrap .lb-play::before{content:"";width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.lb-wrap .lb-play:hover{background:var(--rec);transform:scale(1.06)}
 .lb-grid{display:grid;gap:14px;padding-bottom:20px;align-items:start}
 .lb-grid.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lb-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -734,7 +741,7 @@ body,.nav,.tline,.work,.mq{transition:background-color .45s ease,color .45s ease
     <div class="acts"><button type="button" class="lb-btn lb-back" hidden><span class="fr">← Retour</span><span class="en">← Back</span></button><button type="button" class="lb-btn lb-close"><span class="fr">Fermer</span><span class="en">Close</span></button></div>
   </div>
   <div class="lb-body">
-    <div class="lb-single" hidden><div class="lb-wrap"><iframe class="lbf" hidden allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><video class="lbv" hidden controls playsinline preload="metadata"></video><img alt="" hidden draggable="false"><i class="wm"></i><i class="lb-dz" aria-hidden="true"></i></div></div>
+    <div class="lb-single" hidden><div class="lb-wrap"><iframe class="lbf" hidden allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe><video class="lbv" hidden controls playsinline preload="metadata"></video><img alt="" hidden draggable="false"><i class="wm"></i><i class="lb-dz" aria-hidden="true"></i><button type="button" class="lb-play" hidden aria-label="Lecture / Play"></button></div></div>
     <div class="lb-grid" hidden></div>
   </div>
 </div>
@@ -933,24 +940,32 @@ document.querySelectorAll('[data-list]').forEach(function(el){
 
   /* lightbox */
   var lb=document.getElementById('lb'), lbT=document.getElementById('lb-title'), lbBack=lb.querySelector('.lb-back'), lbClose=lb.querySelector('.lb-close'),
-      lbS=lb.querySelector('.lb-single'), lbF=lbS.querySelector('.lbf'), lbV=lbS.querySelector('.lbv'), lbI=lbS.querySelector('img'), lbWm=lbS.querySelector('.wm'), lbGrid=lb.querySelector('.lb-grid');
+      lbS=lb.querySelector('.lb-single'), lbF=lbS.querySelector('.lbf'), lbV=lbS.querySelector('.lbv'), lbI=lbS.querySelector('img'), lbWm=lbS.querySelector('.wm'), lbPlay=lbS.querySelector('.lb-play'), lbGrid=lb.querySelector('.lb-grid');
   var fromGrid=false, gridKey=null, lastFocus=null;
   function capOf(c){ var f=c.querySelector('figcaption'); return f?f.innerText.trim():'' }
   function showLb(){ if(!lb.hidden) return; lastFocus=document.activeElement; lb.hidden=false; body.style.overflow='hidden'; if(G) gsap.fromTo(lb,{autoAlpha:0},{autoAlpha:1,duration:.35}); lbClose.focus(); }
-  function stopF(){ lbF.hidden=true; lbF.removeAttribute('src'); }
+  function stopF(){ lbF.hidden=true; lbF.removeAttribute('src'); lbPlay.hidden=true; lbPlay.onclick=null; }
   function stopV(){ try{ lbV.pause(); }catch(e){} lbV.hidden=true; lbV.removeAttribute('src'); try{ lbV.load(); }catch(e){} }
   function single(c){
     lbGrid.hidden=true; lbS.hidden=false; lbT.textContent=capOf(c); lbBack.hidden=!fromGrid;
     if(c.dataset.video){
-      stopF(); lbI.hidden=true; lbWm.style.display='none';
+      stopF(); lbI.hidden=true; lbI.onclick=null; lbI.className=''; lbWm.style.display='none';
       lbV.className='lbv '+(c.dataset.r||'r916'); lbV.hidden=false; lbV.src=c.dataset.video;
       var pr=lbV.play&&lbV.play(); if(pr&&pr.catch) pr.catch(function(){});
     } else if(c.dataset.drive){
-      stopV(); lbI.hidden=true; lbWm.style.display='none';
-      lbF.className='lbf '+(c.dataset.r||'r916'); lbF.hidden=false;
-      lbF.src='https://drive.google.com/file/d/'+c.dataset.drive+'/preview';
+      stopV(); stopF();
+      var r=c.dataset.r||'r916';
+      var pimg=c.querySelector('.media img'), poster=pimg?pimg.getAttribute('src'):(c.dataset.poster||'');
+      lbI.className=r; lbI.hidden=false; lbI.src=poster; lbWm.style.display='';
+      lbPlay.hidden=false;
+      var playDrive=function(){
+        lbI.hidden=true; lbI.onclick=null; lbWm.style.display='none'; lbPlay.hidden=true; lbPlay.onclick=null;
+        lbF.className='lbf '+r; lbF.hidden=false;
+        lbF.src='https://drive.google.com/file/d/'+c.dataset.drive+'/preview';
+      };
+      lbPlay.onclick=playDrive; lbI.onclick=playDrive;
     } else {
-      stopF(); stopV(); lbI.hidden=false; lbWm.style.display=''; lbI.src=c.dataset.poster;
+      stopF(); stopV(); lbI.hidden=false; lbI.onclick=null; lbI.className=''; lbWm.style.display=''; lbI.src=c.dataset.poster;
     }
     if(G&&!lb.hidden) gsap.fromTo(lbS,{autoAlpha:0,scale:.97},{autoAlpha:1,scale:1,duration:.35,ease:'power2.out'});
     showLb();
